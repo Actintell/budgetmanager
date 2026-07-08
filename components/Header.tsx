@@ -11,7 +11,7 @@ export default function Header() {
   return (
     <header
       style={{
-        height:70,
+        minHeight:70,
         background:"var(--card)",
         border:"1px solid var(--border)",
         borderRadius:20,
@@ -20,8 +20,10 @@ export default function Header() {
         display:"flex",
         alignItems:"center",
         justifyContent:"space-between",
+        gap:15,
         color:"#6b3b50",
         boxShadow:"0 8px 25px rgba(220,140,170,0.15)",
+        overflow:"hidden",
       }}
     >
 

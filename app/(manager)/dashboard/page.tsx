@@ -144,7 +144,7 @@ export default function DashboardPage() {
       setShowIncome(true);
       }}
       >
-      + Пополнить
+      + Add Income
       </button>
 
 
@@ -493,7 +493,7 @@ export default function DashboardPage() {
 
       <input
       style={styles.input}
-      placeholder="Сумма"
+      placeholder="Amount"
       type="number"
       value={incomeAmount}
       onChange={(e)=>setIncomeAmount(e.target.value)}
@@ -502,7 +502,7 @@ export default function DashboardPage() {
 
       <input
       style={styles.input}
-      placeholder="Например: Зарплата"
+      placeholder="Example: Salary"
       value={incomeNote}
       onChange={(e)=>setIncomeNote(e.target.value)}
       />
@@ -515,7 +515,7 @@ export default function DashboardPage() {
       style={styles.saveButton}
       onClick={addIncome}
       >
-      Добавить
+      Add
       </button>
 
 
@@ -523,7 +523,7 @@ export default function DashboardPage() {
       style={styles.cancelButton}
       onClick={()=>setShowIncome(false)}
       >
-      Отмена
+      Cancel
       </button>
 
 

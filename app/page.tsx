@@ -11,7 +11,7 @@ export default function Home(){
       <div style={styles.background}></div>
 
 
-      <div style={styles.circle}>
+      <div style={styles.circle} className="welcome-circle">
 
 
         <div style={styles.decorTop}>
@@ -19,8 +19,11 @@ export default function Home(){
         </div>
 
 
-        <h1 style={styles.title}>
-          BudgetManager
+        <h1 
+        style={styles.title}
+        className="welcome-title"
+        >
+        BudgetManager
         </h1>
 
 
@@ -38,7 +41,7 @@ export default function Home(){
 
 
         <button
-          style={styles.button}
+          style={styles.button} className="welcome-button"
           onClick={() =>
             signIn("google", {
               callbackUrl: "/dashboard",
@@ -49,8 +52,12 @@ export default function Home(){
             ✧ Continue with ✧
           </span>
 
-          <span style={{fontSize:24}}>
-            Google
+          <span 
+          style={{
+          fontSize:"clamp(16px,3vw,24px)"
+          }}
+          >
+          Google
           </span>
           
         </button>
@@ -78,18 +85,17 @@ const styles:any={
 
 page:{
 
-
-minHeight:"100vh",
-
-position:"relative",
-
-overflow:"hidden",
+minHeight:"100dvh",
 
 display:"flex",
 
 alignItems:"center",
 
 justifyContent:"center",
+
+overflow:"hidden",
+
+position:"relative",
 
 color:"#7a3b55",
 
@@ -132,21 +138,22 @@ zIndex:0,
 
 
 
-
-
 circle:{
 
 
-width:540,
+width:"clamp(280px,70vw,540px)",
+height:"clamp(280px,70vw,540px)",
+containerType:"inline-size",
+flex:"0 0 auto",
 
-height:540,
+flexShrink:0,
 
 boxSizing:"border-box",
 
 borderRadius:"50%",
 
 background:
-"rgba(255, 255, 255, 0.91)",
+"rgba(255,255,255,0.91)",
 
 display:"flex",
 
@@ -156,7 +163,7 @@ alignItems:"center",
 
 justifyContent:"center",
 
-padding:40,
+padding:"clamp(20px, 5vw, 40px)",
 
 position:"relative",
 
@@ -174,11 +181,10 @@ border:
 
 
 
-
 title:{
 
 
-fontSize:50,
+fontSize:"clamp(24px, 8cqw, 50px)",
 
 fontWeight:800,
 
@@ -199,7 +205,7 @@ fontFamily:
 subtitle:{
 
 
-fontSize:30,
+fontSize:"clamp(14px, 5cqw, 30px)",
 
 marginTop:10,
 
@@ -218,7 +224,7 @@ text:{
 
 fontFamily:"sans-serif",
 
-fontSize:16,
+fontSize:"clamp(11px, 1.5vw, 16px)",
 
 lineHeight:1,
 
@@ -234,8 +240,14 @@ marginBottom:25,
 
 
 button:{
-  width:180,
-  height:180,
+
+width:"clamp(90px,35cqw,180px)",
+height:"clamp(90px,35cqw,180px)",
+
+  aspectRatio:"1 / 1",
+
+  flexShrink:0,
+
   borderRadius:"50%",
   border:"none",
 
@@ -243,8 +255,11 @@ button:{
   "linear-gradient(145deg,#f7a9c4,#fbc8dc)",
 
   color:"white",
-  fontSize:15,
+
+  fontSize:"clamp(11px,1.5vw,15px)",
+
   fontWeight:"bold",
+
   cursor:"pointer",
 
   boxShadow:
@@ -267,7 +282,7 @@ button:{
 decorTop:{
 
 
-fontSize:28,
+fontSize:"clamp(12px,5cqw,28px)",
 
 marginBottom:10,
 
@@ -285,12 +300,11 @@ decorBottom:{
 
 marginTop:20,
 
-fontSize:28,
+fontSize:"clamp(12px,5cqw,28px)",
 
 color:"#d98aaa",
 
 
 },
-
 
 };

@@ -9,7 +9,7 @@ const floral = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "My Finance",
+  title: "Budget Manager",
   description: "Personal finance manager",
 };
 

@@ -27,6 +27,7 @@ body {
   margin:0;
   padding:0;
   min-height:100%;
+  overflow-x:hidden;
 }
 
 
@@ -60,5 +61,118 @@ flex:1;
 padding:30px;
 
 min-width:0;
+
+}
+.sidebar{
+  flex-shrink:0;
+}
+
+
+/* DESKTOP */
+
+.burger{
+  display:none;
+}
+
+.close-sidebar{
+  display:none;
+}
+
+
+
+/* PHONE */
+
+@media(max-width:768px){
+
+
+.burger{
+
+  display:flex;
+
+  position:fixed;
+
+  top:15px;
+  left:10px;
+
+  z-index:1100;
+
+  width:20px;
+  height:20px;
+
+  align-items:center;
+  justify-content:center;
+
+
+  color:#d3558e;
+
+
+
+}
+
+
+
+.sidebar{
+
+  position:fixed !important;
+
+  top:0;
+
+  left:0;
+
+  height:100vh;
+
+  z-index:1200;
+
+  transform:translateX(-100%);
+
+  transition:.3s ease;
+
+}
+
+
+
+.sidebar.open{
+
+  transform:translateX(0);
+
+}
+
+
+
+.close-sidebar{
+
+  display:flex;
+
+  position:absolute;
+
+  right:15px;
+
+  top:15px;
+
+  background:none;
+
+  border:none;
+
+  color:#d3558e;
+
+  cursor:pointer;
+
+}
+
+
+
+.sidebar-overlay{
+
+  position:fixed;
+
+  inset:0;
+
+
+  z-index:1150;
+
+}
+
+
+
 
 }
