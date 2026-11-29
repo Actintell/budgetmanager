@@ -2,38 +2,38 @@ import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-
 export async function DELETE(
   req: Request,
-  context:{
-    params: Promise<{id:string}>
+  context: {
+    params: Promise<{ id: string }>;
   }
-){
-
+) {
   const session = await getServerSession(authOptions);
 
-
-  if(!session?.user?.id){
-    return new Response("Unauthorized",{
-      status:401
-    });
+  if (!session?.user?.id) {
+    return new Response("Unauthorized", { status: 401 });
   }
 
+  const { id } = await context.params;
 
-  const {id} = await context.params;
+  const fixedExpense = await prisma.fixedExpense.findFirst({
+    where: {
+      id,
+      userId: session.user.id,
+    },
+  });
 
-
+  if (!fixedExpense) {
+    return new Response("Fixed expense not found", { status: 404 });
+  }
 
   await prisma.fixedExpense.delete({
-    where:{
-      id
-    }
+    where: {
+      id,
+    },
   });
-
-
 
   return Response.json({
-    success:true
+    success: true,
   });
-
 }
